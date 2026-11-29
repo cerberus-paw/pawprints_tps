@@ -45,9 +45,9 @@
 }
 
 .page-sobre-nosotros main > figure:first-child h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-4xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--white);
   margin-bottom: var(--sp-3);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
@@ -82,7 +82,7 @@
 }
 
 .page-sobre-nosotros main > article > section > p time {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -91,9 +91,9 @@
 }
 
 .page-sobre-nosotros main > article > section > h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .page-sobre-nosotros main > article > section > p:last-child {
@@ -112,7 +112,7 @@
 }
 
 .page-sobre-nosotros main > article > aside h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-xl);
   font-weight: 700;
   color: var(--v800);
@@ -126,7 +126,7 @@
 }
 
 .page-sobre-nosotros main > article > aside dt {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--v700);
@@ -149,9 +149,9 @@
 }
 
 .page-sobre-nosotros main > section:nth-of-type(1) > h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
   text-align: center;
   max-width: var(--max-w);
   margin-inline: auto;
@@ -200,7 +200,7 @@
 }
 
 .page-sobre-nosotros main > section:nth-of-type(1) article h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-xl);
   font-weight: 700;
   color: var(--dark);
@@ -242,7 +242,7 @@
 
 /* Eyebrow "Visitanos" */
 .page-sobre-nosotros main > section:nth-of-type(2) > p:first-child strong {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -251,9 +251,9 @@
 }
 
 .page-sobre-nosotros main > section:nth-of-type(2) > h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .page-sobre-nosotros main > section:nth-of-type(2) > p:nth-of-type(2) {

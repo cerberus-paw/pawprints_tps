@@ -23,9 +23,9 @@
 }
 
 .page-personal main h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: var(--sp-3);
 }
 
@@ -55,14 +55,14 @@
 }
 
 .page-personal main form label {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .page-personal main form input {
   width: 100%;
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-base);
   background: var(--white);
   border: 1px solid var(--border);

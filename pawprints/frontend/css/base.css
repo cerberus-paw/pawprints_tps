@@ -5,9 +5,12 @@
 
 /* ----------------------------------------------------------------
    1. TIPOGRAFÍA EXTERNA (Google Fonts)
-   EB Garamond para encabezados y subtítulos
+   El manual de la Opción Violeta pide Argentum Sans y acepta Montserrat
+   como equivalente. Argentum Sans no está en Google Fonts, así que se
+   carga Montserrat, y sólo los pesos del manual: Light, Regular, Medium,
+   Semibold y Bold (300 a 700).
    ---------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..700;1,300..700&display=swap');
 
 /* ----------------------------------------------------------------
    2. VARIABLES GLOBALES (:root)
@@ -33,9 +36,12 @@
   --border-v:   #C8B4E0;   /* Bordes con tinte violeta lavanda       */
 
   /* ── Familias Tipográficas ────────────────────────────────────── */
-  /* EB Garamond exclusiva para títulos; Sans-Serif limpia para cuerpo */
-  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  /* Una sola familia, la del manual, para títulos y texto. Argentum Sans va
+     primero por si está instalada en la máquina; si no, Montserrat. Las dos
+     variables quedan separadas para poder cambiar el peso o la familia de
+     los títulos sin tocar el cuerpo. */
+  --font-titulos: 'Argentum Sans', 'Montserrat', Helvetica, Arial, sans-serif;
+  --font-texto:   'Argentum Sans', 'Montserrat', Helvetica, Arial, sans-serif;
 
   /* ── Escala Tipográfica Fluida / Armónica ─────────────────────── */
   --text-xs:   0.6875rem;   /* 11px */
@@ -94,24 +100,25 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-base);
   line-height: 1.65;
   color: var(--dark);
   background-color: var(--white);
 }
 
-/* Regla estricta de tipografía: EB Garamond exclusiva para encabezados */
+/* Encabezados en Semibold, el peso principal del manual; los títulos grandes
+   de cada página suben a Bold, que también es corporativo. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   line-height: 1.15;
   color: var(--dark);
-  font-weight: 700;
+  font-weight: 600;
 }
 
-/* Tipografía Sans-Serif limpia para cuerpo de texto y controles */
+/* Cuerpo de texto y controles en Regular */
 p, span, li, input, button, select, textarea, label, address, small, data, time {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
 }
 
 img, iframe {

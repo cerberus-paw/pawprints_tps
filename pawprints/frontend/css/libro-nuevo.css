@@ -28,9 +28,9 @@
 
 .page-libro-nuevo h1,
 .page-libro-nuevo-confirmacion h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: var(--sp-3);
 }
 
@@ -68,7 +68,7 @@
 /* Cada grupo lleva su título, que separa los datos del libro del precio
    y del texto del catálogo. */
 .page-libro-nuevo legend {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-xl);
   font-weight: 700;
   color: var(--v800);
@@ -98,7 +98,7 @@
 .page-libro-nuevo select,
 .page-libro-nuevo textarea {
   width: 100%;
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-base);
   color: var(--dark);
   background: var(--white);

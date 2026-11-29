@@ -37,9 +37,9 @@
 
 /* Título principal del catálogo (H1) */
 .page-catalogo main > section:nth-of-type(1) h1 {
-  font-family: var(--font-serif);                          /* Tipografía serif Garamond */
+  font-family: var(--font-titulos);                          /* Montserrat Bold */
   font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl)); /* Tamaño fluido adaptable a la pantalla */
-  font-weight: 800;                                        /* Peso de fuente negrita */
+  font-weight: 700;                                        /* Peso de fuente negrita */
   color: var(--v900);                                      /* Violeta muy oscuro corporativo */
   line-height: 1.1;                                        /* Interlineado ajustado */
   letter-spacing: -0.01em;                                 /* Espaciado entre letras */
@@ -156,7 +156,7 @@
 
 /* Título del panel de Filtros */
 .page-catalogo #titulo-filtros {
-  font-family: var(--font-serif);        /* Fuente Garamond */
+  font-family: var(--font-titulos);        /* Montserrat */
   font-size: var(--text-xl);             /* Tamaño de fuente grande (20px) */
   font-weight: 700;                      /* Negrita */
   color: var(--v800);                    /* Violeta oscuro */
@@ -181,7 +181,7 @@
 
 /* Etiqueta legend para cada grupo de filtros */
 .page-catalogo aside legend {
-  font-family: var(--font-sans);  /* Fuente Sans-serif limpia */
+  font-family: var(--font-texto);  /* Montserrat */
   font-size: var(--text-xs);      /* Texto pequeño (11px) */
   font-weight: 700;               /* Negrita */
   letter-spacing: 0.1em;          /* Espaciado mayúsculas */
@@ -264,7 +264,7 @@
   padding: var(--sp-2) var(--sp-3);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-sm);
   color: var(--dark);
   background: var(--white);
@@ -363,7 +363,7 @@
 
 /* Select de ordenamiento */
 .page-catalogo section[aria-labelledby="titulo-lista-libros"] form select {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-sm);
   padding: var(--sp-2) var(--sp-4);
   border-radius: var(--r-md);
@@ -479,7 +479,7 @@
 
 /* Título del libro (H4) */
 .page-catalogo article header h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-lg);
   font-weight: 700;
   margin-top: var(--sp-1);
@@ -658,7 +658,7 @@
     border-radius: var(--r-md);
     background: var(--v50);
     color: var(--v800);
-    font-family: var(--font-serif);
+    font-family: var(--font-titulos);
     font-size: var(--text-lg);
     font-weight: 700;
     cursor: pointer;
