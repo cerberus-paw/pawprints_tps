@@ -54,9 +54,9 @@
 }
 
 .page-reserva main > section:nth-of-type(1) h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: var(--sp-3);
 }
 
@@ -127,7 +127,7 @@
 }
 
 .page-reserva main form label {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--dark);
@@ -147,7 +147,7 @@
 .page-reserva main form select,
 .page-reserva main form textarea {
   width: 100%;
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-base);
   color: var(--dark);
   background: var(--white);
@@ -256,7 +256,7 @@
    enlaces más que botones, para no competir con «Enviar Reserva». */
 .page-reserva main form .quitar-renglon,
 .page-reserva main form .agregar-renglon {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--v700);
@@ -374,7 +374,7 @@
 }
 
 .page-reserva main aside header h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-lg);
   font-weight: 700;
   line-height: 1.2;
@@ -514,9 +514,9 @@
 }
 
 .page-reserva-confirmacion main h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: var(--sp-4);
 }
 

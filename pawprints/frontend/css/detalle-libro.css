@@ -122,9 +122,9 @@
 
 /* Título principal del libro (H1) */
 .page-detalle-libro #titulo-libro-principal {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: clamp(var(--text-3xl), 3.5vw, var(--text-4xl));
-  font-weight: 800;
+  font-weight: 700;
   color: var(--v900);
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -152,7 +152,7 @@
 
 /* Subtítulo de descripción (H2) */
 .page-detalle-libro #titulo-descripcion {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-xl);
   font-weight: 700;
   color: var(--v800);
@@ -199,9 +199,9 @@
 
 /* Valor numérico del precio (<data>) */
 .page-detalle-libro section[aria-labelledby="titulo-comprar-reservar"] data {
-  font-family: var(--font-sans);
+  font-family: var(--font-texto);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--v800);
 }
 
@@ -282,7 +282,7 @@
 
 /* Título de la sección del autor (H2) */
 .page-detalle-libro #titulo-sobre-autor {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-2xl);
   font-weight: 700;
   color: var(--v800);
@@ -340,7 +340,7 @@
 
 /* Nombre del autor (H3) */
 .page-detalle-libro section[aria-labelledby="titulo-sobre-autor"] article header h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-xl);
   font-weight: 700;
   color: var(--v900);
@@ -365,7 +365,7 @@
 
 /* Título de recomendaciones (H2) */
 .page-detalle-libro #titulo-recomendaciones {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-2xl);
   font-weight: 700;
   color: var(--v800);
@@ -452,7 +452,7 @@
 }
 
 .page-detalle-libro section[aria-labelledby="titulo-recomendaciones"] header h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-lg);
   font-weight: 700;
   margin-top: var(--sp-1);

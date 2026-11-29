@@ -11,8 +11,8 @@ Inverness— para que el interior, el salón y la entrada muestren el mismo edif
 cátedra, recortado de `diseño/PAWPrints OpcionVioleta.svg`.
 
 Las seis primeras portadas se compusieron para este TP sobre esas fotos, agregándoles el título y el autor
-con EB Garamond, la tipografía del sitio. Los libros y sus autores son ficticios, así que ninguna
-portada reproduce la tapa de un libro real.
+con Montserrat, la tipografía del sitio (la equivalente de Argentum Sans que acepta el manual). Los
+libros y sus autores son ficticios, así que ninguna portada reproduce la tapa de un libro real.
 
 | Archivo | Uso en el sitio | Fotografía original | Autor | Licencia |
 | --- | --- | --- | --- | --- |
@@ -29,4 +29,5 @@ portada reproduce la tapa de un libro real.
 
 Las portadas de los libros 7 a 30 (`libro-7.jpg` a `libro-30.jpg`) no usan fotografías: son
 ilustraciones generadas con [`diseño/tapas/componer-tapas.py`](../../../diseño/tapas/componer-tapas.py),
-con el mismo diseño y la misma tipografía (EB Garamond, licencia OFL) que las seis de la tabla.
+con el mismo diseño y la misma tipografía (Montserrat, licencia OFL) que las seis de la tabla. El
+mismo script compone también esas seis a partir de las fotos originales.

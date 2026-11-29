@@ -28,9 +28,9 @@
 /* El número del estado, grande y en violeta claro: ubica de qué error se
    trata sin competir con el título, que es lo que hay que leer. */
 .page-error main > section:first-of-type > p:first-child data {
-  font-family: var(--font-serif);
+  font-family: var(--font-titulos);
   font-size: var(--text-hero);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   color: var(--v500);
   display: block;

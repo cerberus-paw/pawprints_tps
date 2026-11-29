@@ -1,18 +1,27 @@
-"""Compone las tapas de los libros 7 a 30 con el diseño de las seis originales.
+"""Compone las tapas de los 30 libros del catálogo.
 
-Mismo formato (900 × 1200), el título arriba en EB Garamond, una línea, el autor en versalitas y
-«PAWPrints» al pie. El fondo es una ilustración según el género (paisaje para la ficción, arcos
-para la historia, un planeta para la ciencia, formas geométricas para el arte), con una semilla
-fija por libro: volver a correrlo da las mismas tapas.
+Formato 900 × 1200, el título arriba en Montserrat Semibold, una línea, el autor en mayúsculas
+espaciadas y «PAWPrints» al pie. Montserrat es la equivalente de Argentum Sans que acepta el
+manual de identidad (Opción Violeta); hasta la reentrega del TP2 las tapas usaban EB Garamond,
+que el manual no admite.
+
+Las seis primeras van sobre las fotografías de Wikimedia Commons que lista
+pawprints/frontend/img/CREDITOS.md, bajadas a una carpeta como libro-1.jpg … libro-6.jpg. Las
+otras son una ilustración según el género (paisaje para la ficción, arcos para la historia, un
+planeta para la ciencia, formas geométricas para el arte), con una semilla fija por libro:
+volver a correrlo da las mismas tapas.
 
 Uso, desde la raíz del repositorio (necesita Pillow y la fuente, que tiene licencia OFL):
 
-    curl -L -o /tmp/EBGaramond.ttf "https://github.com/google/fonts/raw/main/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
-    python3 diseño/tapas/componer-tapas.py pawprints/backend/db/libros.sql /tmp/EBGaramond.ttf pawprints/frontend/img
+    curl -L -o /tmp/Montserrat.ttf "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
+    python3 diseño/tapas/componer-tapas.py pawprints/backend/db/libros.sql /tmp/Montserrat.ttf pawprints/frontend/img /tmp/fotos
+
+Sin el cuarto argumento compone sólo de la 7 a la 30.
 """
 import re, sys, math, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SQL, FUENTE, SALIDA = sys.argv[1:4]
+FOTOS = sys.argv[4] if len(sys.argv) > 4 else None
 W, H = 900, 1200
 libros = re.findall(r"\((\d+), '((?:[^']|'')*)', '((?:[^']|'')*)', '([^']*)'", open(SQL, encoding='utf8').read())
 
@@ -79,7 +88,25 @@ def arte(r):
     return im
 
 FONDOS = {'Ficción': ficcion, 'Historia': historia, 'Ciencia': ciencia, 'Arte & Diseño': arte}
-titulo_f = ImageFont.truetype(FUENTE, 62); autor_f = ImageFont.truetype(FUENTE, 32); marca_f = ImageFont.truetype(FUENTE, 26)
+def fuente(tam, peso):
+    # La fuente es variable: un mismo archivo da todos los pesos del manual.
+    f = ImageFont.truetype(FUENTE, tam); f.set_variation_by_name(peso); return f
+titulo_f = fuente(54, 'SemiBold'); autor_f = fuente(28, 'Medium'); marca_f = fuente(24, 'SemiBold')
+
+# Dónde cae el recorte 3:4 en las fotos apaisadas (0 = borde izquierdo, 1 = derecho): el castillo
+# y la escalera quedan a un costado, como en las tapas originales. Las demás, al centro.
+ANCLA = {2: .85, 6: 1}
+
+def foto(id_):
+    # Recorte 3:4 y oscurecida, para que el texto claro se lea sobre cualquier zona de la foto.
+    im = Image.open(f'{FOTOS}/libro-{id_}.jpg').convert('RGB')
+    w, h = im.size
+    if w / h > W / H:
+        nw = int(h * W / H); x = int((w - nw) * ANCLA.get(id_, .5)); im = im.crop((x, 0, x + nw, h))
+    else:
+        nh = int(w * H / W); im = im.crop((0, (h - nh) // 2, w, (h + nh) // 2))
+    im = im.resize((W, H), Image.LANCZOS)
+    return Image.blend(im, Image.new('RGB', (W, H), (0, 0, 0)), .45)
 
 def renglones(texto, fuente, ancho):
     palabras, lineas = texto.split(), ['']
@@ -99,10 +126,10 @@ def centrado(d, y, texto, fuente, color, espacio=0):
 hechas = []
 for id_, titulo, autor, genero in libros:
     id_ = int(id_)
-    if id_ <= 6: continue
+    if id_ <= 6 and not FOTOS: continue
     titulo, autor = titulo.replace("''", "'"), autor.replace("''", "'")
     r = random.Random(id_ * 7919)
-    im = FONDOS[genero](r).filter(ImageFilter.GaussianBlur(1.2))
+    im = foto(id_) if id_ <= 6 else FONDOS[genero](r).filter(ImageFilter.GaussianBlur(1.2))
     # Un velo oscuro arriba, para que el título se lea sobre cualquier fondo.
     velo = Image.new('L', (W, H)); dv = ImageDraw.Draw(velo)
     for y in range(H): dv.line([(0, y), (W, y)], fill=int(120 * max(0, 1 - y / 520)))
@@ -112,10 +139,10 @@ for id_, titulo, autor, genero in libros:
     im = Image.blend(im, ruido, .05)
     d = ImageDraw.Draw(im)
     lineas = renglones(titulo, titulo_f, 760)
-    y = 165 if len(lineas) == 1 else 130
-    for l in lineas: centrado(d, y, l, titulo_f, (245, 240, 232)); y += 74
+    y = 170 if len(lineas) == 1 else 135
+    for l in lineas: centrado(d, y, l, titulo_f, (245, 240, 232)); y += 68
     d.line([(405, 488), (495, 488)], fill=(235, 228, 218), width=2)
-    centrado(d, 520, autor.upper(), autor_f, (240, 234, 226), espacio=2)
+    centrado(d, 522, autor.upper(), autor_f, (240, 234, 226), espacio=3)
     centrado(d, 1110, 'PAWPrints', marca_f, (205, 196, 186))
     ruta = f'{SALIDA}/libro-{id_}.jpg'
     im.save(ruta, quality=84, optimize=True, progressive=True); hechas.append((id_, titulo, genero))
