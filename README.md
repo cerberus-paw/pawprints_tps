@@ -9,7 +9,7 @@ estado con el que se entregó.
 | Entrega | Tema | Etiqueta |
 | --- | --- | --- |
 | [TP1](#tp1--maquetado-web) | Maquetado con HTML5 | `tp1` |
-| [TP2](#tp2--estilos) | Identidad visual y CSS | `tp2` |
+| [TP2](#tp2--estilos) | Identidad visual y CSS | `Tp2`, y la [reentrega](#reentrega) en `tp2-reentrega` |
 | [TP3](#tp3--programación-backend-1) | Backend en PHP con MVC | `TP3-v3.0.0` |
 | [TP4](#tp4--programación-frontend) | Componentes propios en JavaScript | `tp4` |
 | [TP5](#tp5--programación-backend-2) | Base de datos, Twig y seguridad | `tp5` |
@@ -279,6 +279,26 @@ finos de las tarjetas).
 **Impresión.** [`print.css`](pawprints/frontend/css/print.css) se carga con `media="print"`: pasa la paleta
 a blanco y negro, fija `@page` en A4, evita cortar tarjetas entre hojas, oculta buscador, carrito y
 mapas, y expande los enlaces con su URL entre paréntesis.
+
+### Reentrega
+
+La corrección del TP2 marcó dos cosas, que quedaron arregladas en la 5.1.2 (etiqueta
+`tp2-reentrega`):
+
+- **Tipografía.** Los títulos estaban en EB Garamond, que el manual no admite. La Opción Violeta pide
+  **Argentum Sans** y acepta **Montserrat** como equivalente. Argentum Sans no está en Google Fonts,
+  así que el sitio carga Montserrat, sólo con los pesos del manual (Light, Regular, Medium,
+  Semibold y Bold), y la deja como primera opción por si Argentum Sans está instalada
+  ([`base.css`](pawprints/frontend/css/base.css)). Los encabezados van en Semibold, el peso
+  principal del manual, y los títulos grandes en Bold. Las tapas de los libros también llevaban
+  el título y «PAWPrints» en Garamond: se recompusieron las 30 en Montserrat con
+  [`componer-tapas.py`](diseño/tapas/componer-tapas.py).
+- **`autores.txt`.** En la etiqueta `Tp2` todavía decía «Trabajo Práctico Nº 1». Como el repositorio
+  es uno solo para los cinco TPs, el de la raíz ya no nombra un TP: dice «PAWPrints — Trabajos
+  Prácticos» y lista a los cuatro integrantes.
+
+La etiqueta `Tp2` queda donde estaba, con lo que se entregó en su momento; la reentrega es una
+etiqueta nueva y no mueve las anteriores.
 
 
 ## TP3 — Programación Backend 1
